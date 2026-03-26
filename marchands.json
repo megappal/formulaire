@@ -1,0 +1,25 @@
+{
+  "marchands": [
+    {
+      "id": "00",
+      "nom": "Megappal Project",
+      "logo": "Logo/00_logo_megappal_gold.png",
+      "contact": "megappal@gmail.com",
+      "description": "Vente directe - Megappal Project"
+    },
+    {
+      "id": "01",
+      "nom": "Boutique Harmonie",
+      "logo": "Logo/logo_harmonie.png",
+      "contact": "direction@harmonie.ca",
+      "description": "Partenaire Officiel - Baie-Comeau"
+    },
+    {
+      "id": "02",
+      "nom": "Studio Rythme",
+      "logo": "Logo/rythme_logo.png",
+      "contact": "vendeur@rythme.com",
+      "description": "Partenaire Officiel - Québec"
+    }
+  ]
+}

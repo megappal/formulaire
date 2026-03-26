@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megappal Project - Commande de Chanson</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #D4AF37;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: #111111;
+            padding: 40px;
+            border: 1px solid #D4AF37;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #merchant_logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid #D4AF37;
+            background: white;
+            object-fit: contain;
+            padding: 5px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+            font-size: 22px;
+            color: #D4AF37;
+        }
+
+        #merchant_desc {
+            color: #fff;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        h2 {
+            color: #fff;
+            font-size: 18px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-top: 35px;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .examples-box {
+            background: #1a1a1a;
+            border-left: 3px solid #D4AF37;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: #ccc;
+        }
+
+        .invoice-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 1px solid #D4AF37;
+        }
+
+        .bonus-section {
+            background: rgba(214, 175, 55, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px dashed #D4AF37;
+        }
+
+        button {
+            background: #D4AF37;
+            color: #000;
+            border: none;
+            padding: 20px;
+            margin-top: 30px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.8em;
+            margin-top: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img id="merchant_logo" src="Logo/00_logo_megappal_gold.png" alt="Logo">
+        <h1 id="merchant_name">Megappal Project</h1>
+        <p id="merchant_desc">L'art de transformer vos émotions en musique</p>
+    </div>
+
+    <form action="https://formspree.io/f/maqdobvl" method="POST" id="orderForm">
+        
+        <input type="hidden" name="ID_Marchand" id="form_merchant_id" value="00">
+        <input type="hidden" name="Nom_Marchand" id="form_merchant_name" value="Megappal Project">
+        <input type="hidden" name="_subject" id="email_subject" value="Nouvelle commande">
+
+        <h2>1. LA DESTINATION (LE CADEAU)</h2>
+        
+        <label for="destinataire">À qui s'adresse la chanson ? (Prénom et nom)</label>
+        <input type="text" name="destinataire" id="destinataire" required>
+
+        <label for="lien">Votre lien avec cette personne ?</label>
+        <input type="text" name="lien_relationnel" id="lien" placeholder="Ex: Enfant, ami, conjoint, collègue...">
+
+        <label for="occasion">Quelle est l'occasion ?</label>
+        <input type="text" name="occasion" id="occasion" placeholder="Ex: Anniversaire, mariage, retraite...">
+
+        <label for="message">Le message et anecdotes :</label>
+        <textarea name="message" id="message" rows="5" required placeholder="Décrivez son histoire..."></textarea>
+        
+        <div class="examples-box">
+            <span style="color:#D4AF37; font-weight:bold;">Exemples inspirants :</span><br>
+            • <em>Émotif :</em> Pour ma mère Lucie, mon pilier. Mentionnez son rire et ses roses.<br>
+            • <em>Anecdote :</em> Pour Marc. Rappelez-lui quand on s'est perdus en camping.<br>
+            • <em>Pro :</em> Pour Sophie (retraite). Merci pour ton calme et tes projets de voilier.
+        </div>
+
+        <label for="style">Style musical souhaité :</label>
+        <select name="style_musical" id="style">
+            <option value="acoustique">Doux et acoustique (Guitare/Piano)</option>
+            <option value="moderne">Rythmé et moderne (Pop/Électro)</option>
+            <option value="classique">Classique et intemporel</option>
+        </select>
+
+        <div class="invoice-section">
+            <label for="facture">Numéro de facture (Obligatoire)</label>
+            <input type="text" name="numero_facture" id="facture" placeholder="Inscrivez votre numéro de référence" required>
+            <p style="font-size: 0.85em; color: #aaa; margin-top: 10px; font-style: italic;">
+                « Afin d’amorcer la partition de votre histoire, ce numéro nous permet de lier officiellement votre commande à notre studio. »
+            </p>
+        </div>
+
+        <h2>2. VOS INFORMATIONS (L'ACHETEUR)</h2>
+
+        <label for="nom_acheteur">Votre Prénom et Nom :</label>
+        <input type="text" name="nom_acheteur" id="nom_acheteur" required>
+
+        <label for="email">Votre adresse courriel :</label>
+        <input type="email" name="_replyto" id="email" required>
+
+        <label for="tel">Votre numéro de téléphone :</label>
+        <input type="tel" name="telephone" id="tel">
+
+        <div class="bonus-section">
+            <h2>3. SECTION PRIVILÈGE (OPTIONNEL)</h2>
+            <label for="naissance">Votre date de naissance :</label>
+            <input type="date" name="date_naissance_acheteur" id="naissance">
+            <p style="font-size: 0.8em; margin-top: 10px; color: #D4AF37;">
+                * Requis exclusivement pour recevoir votre <strong>Chanson de Vie</strong> personnalisée en guise de remerciement.
+            </p>
+        </div>
+
+        <button type="submit" onclick="updateSubject()">COMMANDER MA CHANSON</button>
+    </form>
+
+    <div class="footer-text">
+        © 2026 MEGAPPAL PROJECT. CRÉATEUR D'EMPREINTES SONORES.
+    </div>
+</div>
+
+<script>
+    // 1. Fonction pour changer le sujet de l'email dynamiquement
+    function updateSubject() {
+        const nomClient = document.getElementById('nom_acheteur').value || "Client";
+        const noFacture = document.getElementById('facture').value || "00000";
+        const mId = document.getElementById('form_merchant_id').value;
+        
+        // Format du titre : Commande [01] - Yves Levesque - #21542
+        const nouveauSujet = "Commande [" + mId + "] - " + nomClient + " - #" + noFacture;
+        
+        document.getElementById('email_subject').value = nouveauSujet;
+    }
+
+    // 2. Fonction de chargement du marchand
+    async function initMerchant() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const mId = urlParams.get('m') || "00";
+
+        try {
+            const response = await fetch('marchands.json');
+            if (!response.ok) throw new Error();
+            const data = await response.json();
+            const merchant = data.marchands.find(m => m.id === mId);
+
+            if (merchant) {
+                document.getElementById('merchant_name').innerText = merchant.nom;
+                document.getElementById('merchant_desc').innerText = merchant.description;
+                document.getElementById('merchant_logo').src = merchant.logo;
+                document.getElementById('form_merchant_id').value = merchant.id;
+                document.getElementById('form_merchant_name').value = merchant.nom;
+            }
+        } catch (e) {
+            console.log("Mode standard 00 activé localement");
+        }
+    }
+    
+    window.onload = initMerchant;
+</script>
+
+</body>
+</html>
